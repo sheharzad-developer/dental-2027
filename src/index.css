@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #0b1f3a;
+  --color-navy-soft: #16305a;
+  --color-blue: #1e5aa8;
+  --color-blue-soft: #dbe7f5;
+  --color-ivory: #f8f5ee;
+  --color-sand: #efeadf;
+  --color-mist: #edf1f4;
+  --color-teal: #2b6f71;
+  --color-teal-light: #93d0cc;
+  --color-ink: #33445c;
+  --color-line: #d9d6cc;
+
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(6 16 32 / 0.94);
+  }
+}
+
+@utility display {
+  font-size: clamp(3.25rem, 8.3vw, 8.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+}
+
+@utility headline {
+  font-size: clamp(2.35rem, 5.4vw, 4.75rem);
+}
+
+@utility accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Runs from CSS so the hero is visible before JavaScript hydrates */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes scan {
+  0%,
+  100% {
+    top: 8%;
+  }
+  50% {
+    top: 88%;
+  }
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.line-rise {
+  display: block;
+  animation: rise 1.1s var(--ease-out-expo) both;
+}
+.fade-up {
+  animation: fade-up 0.9s var(--ease-out-expo) both;
+}
+.scan-line {
+  animation: scan 4.5s ease-in-out infinite;
+}
+.pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

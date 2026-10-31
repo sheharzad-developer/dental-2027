@@ -1,0 +1,227 @@
+{
+  "behzad": {
+    "width": 598,
+    "height": 839,
+    "widths": [
+      480,
+      598
+    ]
+  },
+  "ehsan": {
+    "width": 905,
+    "height": 1184,
+    "widths": [
+      480,
+      800,
+      905
+    ]
+  },
+  "ahmed": {
+    "width": 853,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      853
+    ]
+  },
+  "doctors-patient1": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "doctors-patient2": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "doctors-patient3": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "doctors-patient4": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "doctors-patient5": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "doctors-patient6": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "doctors-patient7": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "doctors-patient8": {
+    "width": 861,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      861
+    ]
+  },
+  "doctors-patient9": {
+    "width": 1204,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1204
+    ]
+  },
+  "reception1": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  },
+  "reception2": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  },
+  "reception3": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  },
+  "reception4": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "reception5": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  },
+  "reception6": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  },
+  "surgeryroom1": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  },
+  "surgeryroom2": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  },
+  "surgeryroom3": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "surgeryroom4": {
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      960
+    ]
+  },
+  "waitingroom1": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  },
+  "waitingroom2": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ]
+  }
+}
