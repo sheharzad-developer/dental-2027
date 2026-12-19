@@ -36,11 +36,16 @@ cp .env.example .env
 python app.py
 ```
 
-If the backend can't be reached, the form keeps the patient's details and offers to send them on WhatsApp.
+If the backend can't be reached or the SMS isn't accepted, the form keeps the patient's details and offers to send them on WhatsApp.
 
 ## Deploy
 
-`vercel.json` deploys the frontend only, so set this folder as the Vercel project root. The backend needs its own host, and `POST /appointment` must be routed to it, for example with a Vercel rewrite.
+`vercel.json` deploys three services as one Vercel project, so set this folder as the project's Root Directory:
 
-If the site moves to a custom domain, update `SITE_URL` in `src/data/site.ts`, the URLs in `index.html` and `public/robots.txt`.
-# dental-2027
+- `app` serves the website
+- `chat` serves `/api/chat`
+- `backend` is Flask. Only `POST /api/appointment` is public
+
+Every other `/api` path returns 404 in production, including the admin routes, because they have no login. Add `ANTHROPIC_API_KEY` and `TEXTBELT_API_KEY` in the Vercel project settings. Run everything locally with `vercel dev --local`.
+
+If the site moves to a custom domain, update `SITE_URL` in `src/data/site.ts`, and the URLs in `index.html` and `public/robots.txt`.

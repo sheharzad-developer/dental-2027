@@ -1,3 +1,48 @@
 {
-  "rewrites": [{ "source": "/admin/:path*", "destination": "/shell.html" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
+      "rewrites": [
+        {
+          "source": "/admin/:path*",
+          "destination": "/shell.html"
+        }
+      ]
+    },
+    "chat": {
+      "root": ".",
+      "runtime": "node",
+      "entrypoint": "api/chat.ts",
+      "buildCommand": "true",
+      "devCommand": "vite --port $PORT"
+    },
+    "backend": {
+      "root": "backend",
+      "framework": "flask"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/chat",
+      "destination": {
+        "service": "chat"
+      }
+    },
+    {
+      "source": "/api/appointment",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
 }

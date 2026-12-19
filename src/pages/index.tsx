@@ -116,10 +116,17 @@ export function Doctors() {
         title={<>Exceptional dental <span className="accent text-blue">professionals.</span></>}
         intro="Meet the experienced doctors who will take care of your oral health with precision and compassion."
       />
-      <Container className="grid gap-14 pb-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-6 lg:pb-32">
-        <Reveal className="lg:col-span-5"><DoctorCard doctor={doctors[0]} headingLevel={2} sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw" /></Reveal>
-        <Reveal delay={0.08} className="lg:col-span-4 lg:mt-40"><DoctorCard doctor={doctors[1]} headingLevel={2} sizes="(min-width: 1024px) 32vw, (min-width: 768px) 50vw, 100vw" /></Reveal>
-        <Reveal delay={0.16} className="lg:col-span-3"><DoctorCard doctor={doctors[2]} headingLevel={2} sizes="(min-width: 1024px) 24vw, (min-width: 768px) 50vw, 100vw" /></Reveal>
+      <Container className="grid gap-14 pb-20 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 lg:pb-32">
+        {doctors.map((doctor, i) => (
+          <Reveal
+            key={doctor.slug}
+            delay={i * 0.08}
+            // On tablets (2 columns), center an odd last card instead of leaving a gap beside it
+            className={i === doctors.length - 1 && doctors.length % 2 === 1 ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-1.75rem)] lg:col-span-1 lg:mx-0 lg:w-auto' : ''}
+          >
+            <DoctorCard doctor={doctor} headingLevel={2} sizes="(min-width: 1024px) 32vw, (min-width: 768px) 50vw, 100vw" />
+          </Reveal>
+        ))}
       </Container>
       <section className="bg-navy py-20 text-ivory lg:py-28">
         <Container>

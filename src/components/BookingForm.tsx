@@ -76,7 +76,7 @@ export default function BookingForm() {
     }
     setStatus('loading')
     try {
-      const response = await fetch('/appointment', { method: 'POST', body: new URLSearchParams(fields) })
+      const response = await fetch('/api/appointment', { method: 'POST', body: new URLSearchParams(fields) })
       const data = await response.json()
       setStatus(response.ok && data.success ? 'success' : 'failed')
     } catch {

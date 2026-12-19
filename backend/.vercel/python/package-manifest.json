@@ -1,0 +1,157 @@
+{
+  "version": "20260304",
+  "runtime": "python",
+  "framework": "flask",
+  "runtimeVersion": {
+    "requested": "3.12",
+    "requestedSource": "backend/.python-version",
+    "resolved": "3.12"
+  },
+  "dependencies": [
+    {
+      "name": "flask",
+      "type": "direct",
+      "scopes": [
+        "main"
+      ],
+      "requested": "flask==2.3.3",
+      "resolved": "2.3.3",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "flask-mail",
+      "type": "direct",
+      "scopes": [
+        "main"
+      ],
+      "requested": "flask-mail==0.9.1",
+      "resolved": "0.9.1",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "python-dotenv",
+      "type": "direct",
+      "scopes": [
+        "main"
+      ],
+      "requested": "python-dotenv==1.0.1",
+      "resolved": "1.0.1",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "requests",
+      "type": "direct",
+      "scopes": [
+        "main"
+      ],
+      "requested": "requests==2.31.0",
+      "resolved": "2.31.0",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "werkzeug",
+      "type": "direct",
+      "scopes": [
+        "main"
+      ],
+      "requested": "werkzeug==2.3.7",
+      "resolved": "2.3.7",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "blinker",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "1.9.0",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "certifi",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "2026.10.23",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "charset-normalizer",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "3.5.2",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "click",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "8.5.0",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "idna",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "3.20",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "itsdangerous",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "2.2.0",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "jinja2",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "3.1.6",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "markupsafe",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "3.0.4",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    },
+    {
+      "name": "urllib3",
+      "type": "transitive",
+      "scopes": [
+        "main"
+      ],
+      "resolved": "2.8.0",
+      "source": "registry",
+      "sourceUrl": "https://pypi.org"
+    }
+  ]
+}

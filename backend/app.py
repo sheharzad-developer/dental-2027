@@ -96,7 +96,7 @@ Total Appointments: {len(appointments)}
         print(f"Error sending email: {e}")
         return False
 
-@app.route('/appointment', methods=['POST'])
+@app.route('/api/appointment', methods=['POST'])
 def appointment():
     try:
         # Get form data
@@ -127,7 +127,8 @@ Additional Info: {message if message else 'None'}"""
         # Doctor's phone number for notifications
         doctor_phone = "+92 331 4864899"  # Behzad's clinic number
         
-        # Send SMS notification to doctor
+        # Send SMS notification to doctor. Returns whether it was accepted: the SMS is the
+        # clinic's only copy of the request, and Vercel can stop background threads after a response.
         def send_sms():
             try:
                 print(f"Attempting to send SMS notification to doctor: {doctor_phone}")
@@ -146,14 +147,14 @@ Additional Info: {message if message else 'None'}"""
                     result = response.json()
                     if result.get('success'):
                         print("SMS notification sent successfully to doctor!")
-                    else:
-                        print(f"SMS failed: {result.get('error', 'Unknown error')}")
+                        return True
+                    print(f"SMS failed: {result.get('error', 'Unknown error')}")
                 else:
                     print(f"SMS API error: HTTP {response.status_code}")
                     
             except Exception as e:
                 print(f"Error sending SMS to doctor: {str(e)}")
-                print("SMS notification failed, but appointment was still booked successfully.")
+            return False
         
         # Send WhatsApp notification to doctor
         def send_whatsapp():
@@ -190,22 +191,27 @@ Additional Info: {message if message else 'None'}"""
                 
             except Exception as e:
                 print(f"Error sending WhatsApp to doctor: {str(e)}")
-                print("WhatsApp notification failed, but appointment was still booked successfully.")
         
-        # Start both SMS and WhatsApp notifications to doctor in background
-        threading.Thread(target=send_sms, daemon=True).start()
-        threading.Thread(target=send_whatsapp, daemon=True).start()
+        # WhatsApp automation drives a desktop browser, so it only works when run on a computer
+        if os.environ.get('ENABLE_DESKTOP_WHATSAPP') == '1':
+            threading.Thread(target=send_whatsapp, daemon=True).start()
+        
+        if not send_sms():
+            return jsonify({
+                'success': False,
+                'message': 'We could not send your request. Please call or message us on WhatsApp.'
+            })
         
         return jsonify({
             'success': True, 
-            'message': 'Appointment booked successfully! You will receive a confirmation shortly.'
+            'message': 'Appointment request received. We will contact you to confirm.'
         })
         
     except Exception as e:
         print(f"Error processing appointment: {str(e)}")
         return jsonify({'success': False, 'message': 'An error occurred. Please try again.'})
 
-@app.route('/calendly-webhook', methods=['POST'])
+@app.route('/api/calendly-webhook', methods=['POST'])
 def calendly_webhook():
     """Handle Calendly webhook for new appointments"""
     try:
@@ -235,7 +241,7 @@ def calendly_webhook():
         print(f"Error processing Calendly webhook: {e}")
         return jsonify({'status': 'error', 'message': str(e)}), 400
 
-@app.route('/admin/send-appointment-list', methods=['POST'])
+@app.route('/api/admin/send-appointment-list', methods=['POST'])
 def send_appointment_list():
     """Send appointment list via email"""
     try:

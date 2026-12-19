@@ -37,7 +37,7 @@ export default function AdminAppointments() {
     setSending(true)
     setResult(null)
     try {
-      const response = await fetch('/admin/send-appointment-list', { method: 'POST', body: new URLSearchParams({ email }) })
+      const response = await fetch('/api/admin/send-appointment-list', { method: 'POST', body: new URLSearchParams({ email }) })
       const data = await response.json()
       setResult(data)
       if (data.success) setEmail('')
