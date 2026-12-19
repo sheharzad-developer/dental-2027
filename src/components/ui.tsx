@@ -18,13 +18,16 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
 }
 
 export function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  // Visitors who ask their device for less motion get no slide or fade. Only the timing
+  // changes, so the markup still matches the prerendered HTML
+  const reduced = useReducedMotion()
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-8% 0px' }}
-      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={reduced ? { duration: 0 } : { duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
