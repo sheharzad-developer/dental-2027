@@ -4,8 +4,8 @@
     "description": "Leading dental clinic in Lahore offering dental implants, orthodontics, cosmetic dentistry, and comprehensive oral care",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#2c5f66",
+    "background_color": "#0b1f3a",
+    "theme_color": "#0b1f3a",
     "orientation": "portrait-primary",
     "icons": [
         {
