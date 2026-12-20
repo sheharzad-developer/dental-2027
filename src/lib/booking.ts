@@ -19,14 +19,17 @@ const parseLocalDate = (value: string) => {
   return new Date(y, m - 1, d)
 }
 
+// Monday to Saturday, 5 PM – 9 PM (keep in step with clinic.hours in src/data/site.ts).
 // Last bookable half-hour starts 30 minutes before closing. Sunday is closed.
+const OPENING_HOUR = 17
+const CLOSING_HOUR = 21
+
 export function slotsForDate(value: string): string[] {
   if (!value) return []
   const day = parseLocalDate(value).getDay()
   if (day === 0) return []
-  const closing = day === 6 ? 15 : 18
   const slots: string[] = []
-  for (let hour = 9; hour < closing; hour++) {
+  for (let hour = OPENING_HOUR; hour < CLOSING_HOUR; hour++) {
     const h12 = hour > 12 ? hour - 12 : hour
     const period = hour < 12 ? 'AM' : 'PM'
     slots.push(`${h12}:00 ${period}`, `${h12}:30 ${period}`)

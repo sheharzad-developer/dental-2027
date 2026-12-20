@@ -1,6 +1,6 @@
 # Dental Syndicate
 
-Website for Dental Syndicate at Behzad Dental Clinic, Lahore. Built with React, TypeScript, Tailwind CSS, Framer Motion and Lucide React.
+Website for Dental Syndicate, DHA Phase 8, Lahore. Built with React, TypeScript, Tailwind CSS, Framer Motion and Lucide React.
 
 - `src/data/site.ts` holds all clinic content: services, doctors, hours, statistics, reviews and SEO
 - `src/components/` holds the layout, page sections and booking form

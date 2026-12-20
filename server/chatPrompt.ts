@@ -3,7 +3,7 @@ import { clinic, doctors, faqs, navItems, services, technologies, visitNotes } f
 const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n')
 
 const facts = `<clinic>
-Brand: ${clinic.brand} (${clinic.name})
+Brand: ${clinic.brand}
 Address: ${clinic.addressLines.join(', ')}
 Phone and WhatsApp: ${clinic.phone}
 Opening hours:

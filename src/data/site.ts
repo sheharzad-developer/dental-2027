@@ -4,13 +4,11 @@ export const SITE_URL = 'https://dental-syndicate.vercel.app'
 
 export const clinic = {
   brand: 'Dental Syndicate',
-  name: 'Behzad Dental Clinic',
   addressLines: ['131-BWD, Fourth Floor, Commercial Broadway', 'DHA Phase 8, Lahore, 54000'],
   phone: '+92 331 4864899',
   phoneHref: 'tel:+923314864899',
   hours: [
-    { days: 'Monday – Friday', time: '9 AM – 6 PM' },
-    { days: 'Saturday', time: '9 AM – 3 PM' },
+    { days: 'Monday – Saturday', time: '5 PM – 9 PM' },
     { days: 'Sunday', time: 'Closed (emergencies only)' },
   ],
   mapEmbed: 'https://maps.google.com/maps?q=31.50253178783494,74.42939149131098&hl=en&z=15&output=embed',
@@ -190,7 +188,7 @@ export const faqs = [
   { q: 'What dental services does the clinic offer?', a: 'We offer comprehensive dental services including dental implants, orthodontics, cosmetic dentistry, general dentistry, teeth whitening, dental checkups, emergency dental care, and more.' },
   { q: 'How much do dental implants cost in Lahore?', a: 'Dental implant costs vary based on the number of implants and complexity. Contact us for a personalized consultation and pricing.' },
   { q: 'Do you offer emergency dental services?', a: 'Yes, we provide emergency dental services for urgent dental issues. Contact us immediately for emergency appointments.' },
-  { q: 'What are your clinic hours?', a: 'We are open Monday to Friday 9 AM – 6 PM and Saturday 9 AM – 3 PM. Closed on Sundays, except for emergencies.' },
+  { q: 'What are your clinic hours?', a: 'We are open Monday to Saturday, 5 PM – 9 PM. Closed on Sundays, except for emergencies.' },
   { q: 'Do you accept insurance?', a: 'We accept various payment methods including cash, credit cards, and bank transfers. Contact us to discuss insurance options.' },
 ]
 
@@ -214,7 +212,7 @@ export const gallery = [
 ]
 
 const DEFAULT_DESCRIPTION =
-  'Dental Syndicate at Behzad Dental Clinic, DHA Phase 8, Lahore. Specialist dental implants, orthodontics, cosmetic and general dentistry. Book your appointment today.'
+  'Dental Syndicate, DHA Phase 8, Lahore. Specialist dental implants, orthodontics, cosmetic and general dentistry. Book your appointment today.'
 
 export const seo: Record<string, { title: string; description: string; noindex?: boolean }> = {
   '/': { title: 'Dental Syndicate | Specialist Dental Care in DHA Phase 8, Lahore', description: DEFAULT_DESCRIPTION },

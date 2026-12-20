@@ -18,7 +18,7 @@ app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USE_SSL'] = False
 app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME', 'your-email@gmail.com')
 app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD', 'your-app-password')
-app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_DEFAULT_SENDER', 'Behzad Dental Clinic <your-email@gmail.com>')
+app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_DEFAULT_SENDER', 'Dental Syndicate <your-email@gmail.com>')
 
 # Initialize Flask-Mail
 mail = Mail(app)
@@ -62,7 +62,7 @@ def send_appointment_list_email(recipient_email, appointments):
     """Send appointment list via email"""
     try:
         msg = Message(
-            subject='Appointment List - Behzad Dental Clinic',
+            subject='Appointment List - Dental Syndicate',
             recipients=[recipient_email]
         )
         
@@ -71,7 +71,7 @@ def send_appointment_list_email(recipient_email, appointments):
         msg.html = html_content
         
         # Create plain text version
-        text_content = f"""Appointment List - Behzad Dental Clinic
+        text_content = f"""Appointment List - Dental Syndicate
 
 Total Appointments: {len(appointments)}
 
@@ -114,7 +114,7 @@ def appointment():
         
         # Format appointment notification for doctor (SMS)
         sms_message = f"""🏥 NEW APPOINTMENT BOOKED
-Behzad Dental Clinic
+Dental Syndicate
 
 Patient: {name}
 Phone: {phone}
@@ -163,7 +163,7 @@ Additional Info: {message if message else 'None'}"""
                 
                 # Format WhatsApp message for doctor notification
                 whatsapp_message = f"""🏥 *NEW APPOINTMENT BOOKED*
-*Behzad Dental Clinic*
+*Dental Syndicate*
 
 📋 *Patient Details:*
 👤 *Name:* {name}
