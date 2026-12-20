@@ -293,13 +293,10 @@ export function Gallery() {
               </button>
             </div>
             <div className="relative mt-3 min-h-0 flex-1">
-              <img
-                key={current.image}
-                src={`/images/${current.image}-${current.image === 'doctors-patient8' ? 861 : 1200}.webp`}
-                alt={current.caption}
-                className="fade-up mx-auto h-full w-full rounded-3xl object-contain"
-                style={{ animationDuration: '.5s' }}
-              />
+              {/* Img picks from the sizes that exist for each photo, so no image asks for a missing file */}
+              <div key={current.image} className="fade-up h-full" style={{ animationDuration: '.5s' }}>
+                <Img name={current.image as ImageName} alt={current.caption} sizes="100vw" priority className="mx-auto rounded-3xl !object-contain" />
+              </div>
               <button type="button" aria-label="Previous image" onClick={() => step(-1)} className="absolute top-1/2 left-0 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-ivory text-navy">
                 <ArrowLeft aria-hidden="true" size={20} />
               </button>
@@ -393,7 +390,7 @@ export function Privacy() {
       <h2>What we collect</h2>
       <p>When you request an appointment, we receive the details you enter: your name, phone number, email, chosen service, preferred date and time, and any message you add.</p>
       <h2>How we use it</h2>
-      <p>We use these details only to respond to your request and arrange your care. Appointment notifications are delivered to the clinic through SMS and WhatsApp services.</p>
+      <p>We use these details only to respond to your request and arrange your care. When you submit the appointment form, your details are sent to our reception's WhatsApp through CallMeBot, a messaging service. We don't store them on our website. If that service is unavailable, the form asks you to send the details to us on WhatsApp yourself.</p>
       <h2>AI assistant</h2>
       <p>The website assistant is powered by Anthropic's Claude. What you type is sent to Anthropic to generate a reply, and the clinic doesn't save your chat. Please don't enter personal or medical details.</p>
       <h2>Third-party services</h2>

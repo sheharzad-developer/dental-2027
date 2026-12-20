@@ -52,18 +52,28 @@ export function Hero() {
         </div>
 
         <div className="relative lg:col-span-6">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-5xl lg:aspect-auto lg:h-[min(76vh,46rem)]">
-            <Img
-              name="surgeryroom2"
-              alt="A modern treatment room at Dental Syndicate with a dental chair and instruments"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              priority
-            />
+          {/* Photo and insets share this box, so the insets line up with the photo even when the badges sit below it */}
+          <div className="relative">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-5xl lg:aspect-auto lg:h-[min(76vh,46rem)]">
+              <Img
+                name="surgeryroom2"
+                alt="A modern treatment room at Dental Syndicate with a dental chair and instruments"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                priority
+              />
+            </div>
+            {/* Two inset photos, hidden on phones and tablets: a column in the top corner on small laptops,
+                and a column centred on the photo's left edge on large screens */}
+            <div className="absolute top-5 left-5 hidden flex-col gap-3 lg:flex xl:top-[7%] xl:left-0 xl:-translate-x-1/2 xl:gap-4">
+              <div className="fade-up aspect-square w-28 overflow-hidden xl:w-40 rounded-3xl border-4 border-ivory xl:rounded-4xl xl:border-[6px] shadow-[0_20px_40px_-20px_rgb(11_31_58/0.35)]" style={{ animationDelay: '420ms' }}>
+                <Img name="waitingroom2" alt="The patient lounge at Dental Syndicate" sizes="(min-width: 1280px) 160px, 112px" />
+              </div>
+              <div className="fade-up aspect-[4/5] w-28 overflow-hidden xl:w-40 rounded-3xl border-4 border-ivory xl:rounded-4xl xl:border-[6px] shadow-[0_20px_40px_-20px_rgb(11_31_58/0.35)]" style={{ animationDelay: '500ms' }}>
+                <Img name="surgeryroom3" alt="A second treatment room at Dental Syndicate with modern equipment" sizes="(min-width: 1280px) 160px, 112px" className="object-[50%_75%]" />
+              </div>
+            </div>
           </div>
-          <div className="fade-up absolute top-[12%] -left-20 hidden aspect-square w-44 overflow-hidden rounded-4xl border-[6px] border-ivory xl:block" style={{ animationDelay: '420ms' }}>
-            <Img name="waitingroom2" alt="The patient lounge at Dental Syndicate" sizes="176px" />
-          </div>
-          <ul className="mt-3 grid grid-cols-2 gap-2 lg:absolute lg:inset-x-5 lg:bottom-5 lg:mt-0 lg:flex lg:flex-wrap">
+          <ul className="mt-3 grid grid-cols-2 gap-2 lg:absolute lg:inset-x-5 lg:bottom-5 lg:mt-0 lg:flex lg:flex-wrap lg:justify-center">
             {trustIndicators.map((item, i) => (
               <li
                 key={item}

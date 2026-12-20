@@ -19,6 +19,11 @@ const parseLocalDate = (value: string) => {
   return new Date(y, m - 1, d)
 }
 
+// "2026-12-21" -> "Monday, 21 December 2026"
+export function formatLongDate(value: string): string {
+  return value ? parseLocalDate(value).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : ''
+}
+
 // Monday to Saturday, 5 PM – 9 PM (keep in step with clinic.hours in src/data/site.ts).
 // Last bookable half-hour starts 30 minutes before closing. Sunday is closed.
 const OPENING_HOUR = 17
@@ -37,7 +42,7 @@ export function slotsForDate(value: string): string[] {
   return slots
 }
 
-export function validate(fields: BookingFields, now: Date): BookingErrors {
+export function validate(fields: BookingFields, now: Date = new Date()): BookingErrors {
   const errors: BookingErrors = {}
   if (fields.name.trim().length < 2) errors.name = 'Please enter the patient’s full name.'
   const digits = fields.phone.replace(/[\s\-()]/g, '')

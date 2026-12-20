@@ -2,9 +2,10 @@ from dotenv import load_dotenv
 from flask import Flask, render_template, request, jsonify
 from flask_mail import Mail, Message
 import requests
-import threading
 import os
 import json
+import re
+from urllib.parse import quote
 from datetime import datetime as dt
 
 load_dotenv()
@@ -23,9 +24,6 @@ app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_DEFAULT_SENDER', 'Denta
 # Initialize Flask-Mail
 mail = Mail(app)
 
-# SMS Configuration
-SMS_API_URL = "https://textbelt.com/text"  # Free SMS service
-SMS_API_KEY = os.environ.get('TEXTBELT_API_KEY', '')
 
 # Appointment storage file
 APPOINTMENTS_FILE = 'appointments.json'
@@ -96,120 +94,94 @@ Total Appointments: {len(appointments)}
         print(f"Error sending email: {e}")
         return False
 
+# WhatsApp notifications to reception through CallMeBot (https://www.callmebot.com).
+# The reception phone activates CallMeBot once and receives an API key.
+CALLMEBOT_API_KEY = os.environ.get('CALLMEBOT_API_KEY', '')
+RECEPTION_WHATSAPP = os.environ.get('RECEPTION_WHATSAPP', '+923314864899')
+CLINIC_ADDRESS = '131-BWD, Fourth Floor, Commercial Broadway, DHA Phase 8, Lahore'
+
+
+def whatsapp_number(phone):
+    """Turn a Pakistani or international phone number into wa.me digits, e.g. 0300 1234567 -> 923001234567"""
+    digits = re.sub(r'\D', '', phone or '')
+    if digits.startswith('00'):
+        digits = digits[2:]
+    elif digits.startswith('0'):
+        digits = '92' + digits[1:]
+    elif len(digits) == 10 and digits.startswith('3'):
+        digits = '92' + digits
+    return digits if 10 <= len(digits) <= 15 else ''
+
+
+def send_whatsapp_to_reception(text):
+    """Send a WhatsApp message to the reception phone. Returns whether CallMeBot accepted it."""
+    if not CALLMEBOT_API_KEY:
+        print('CALLMEBOT_API_KEY is not set, so the booking was not sent to reception')
+        return False
+    try:
+        response = requests.get(
+            'https://api.callmebot.com/whatsapp.php',
+            params={'phone': RECEPTION_WHATSAPP, 'text': text, 'apikey': CALLMEBOT_API_KEY},
+            timeout=15,
+        )
+        body = response.text
+        if response.ok and 'error' not in body.lower():
+            return True
+        print(f'CallMeBot did not accept the message: HTTP {response.status_code} {body[:300]}')
+    except Exception as e:
+        print(f'Error sending WhatsApp to reception: {e}')
+    return False
+
+
 @app.route('/api/appointment', methods=['POST'])
 def appointment():
     try:
-        # Get form data
-        name = request.form.get('name')
-        email = request.form.get('email')
-        phone = request.form.get('phone')
-        date = request.form.get('date')
-        time = request.form.get('time')
-        service = request.form.get('service')
-        message = request.form.get('message', '')
-        
-        # Validate required fields
-        if not all([name, email, phone, date, time, service]):
-            return jsonify({'success': False, 'message': 'Please fill in all required fields.'})
-        
-        # Format appointment notification for doctor (SMS)
-        sms_message = f"""🏥 NEW APPOINTMENT BOOKED
-Dental Syndicate
+        form = {k: (request.form.get(k) or '').strip() for k in ['name', 'email', 'phone', 'date', 'time', 'service', 'message']}
+        if not all(form[k] for k in ['name', 'email', 'phone', 'date', 'time', 'service']):
+            return jsonify({'success': False, 'message': 'Please fill in all required fields.'}), 400
 
-Patient: {name}
-Phone: {phone}
-Email: {email}
-Date: {date}
-Time: {time}
-Service: {service}
-Additional Info: {message if message else 'None'}"""
-        
-        # Doctor's phone number for notifications
-        doctor_phone = "+92 331 4864899"  # Behzad's clinic number
-        
-        # Send SMS notification to doctor. Returns whether it was accepted: the SMS is the
-        # clinic's only copy of the request, and Vercel can stop background threads after a response.
-        def send_sms():
-            try:
-                print(f"Attempting to send SMS notification to doctor: {doctor_phone}")
-                
-                # Prepare SMS data for TextBelt API
-                sms_data = {
-                    'phone': doctor_phone,
-                    'message': sms_message,
-                    'key': SMS_API_KEY
-                }
-                
-                # Send SMS using TextBelt API
-                response = requests.post(SMS_API_URL, data=sms_data, timeout=10)
-                
-                if response.status_code == 200:
-                    result = response.json()
-                    if result.get('success'):
-                        print("SMS notification sent successfully to doctor!")
-                        return True
-                    print(f"SMS failed: {result.get('error', 'Unknown error')}")
-                else:
-                    print(f"SMS API error: HTTP {response.status_code}")
-                    
-            except Exception as e:
-                print(f"Error sending SMS to doctor: {str(e)}")
-            return False
-        
-        # Send WhatsApp notification to doctor
-        def send_whatsapp():
-            try:
-                print(f"Attempting to send WhatsApp notification to doctor: {doctor_phone}")
-                
-                # Format WhatsApp message for doctor notification
-                whatsapp_message = f"""🏥 *NEW APPOINTMENT BOOKED*
-*Dental Syndicate*
+        patient_number = whatsapp_number(form['phone'])
+        if not patient_number:
+            return jsonify({'success': False, 'message': 'Please enter a valid phone number.'}), 400
+        try:
+            pretty_date = dt.strptime(form['date'], '%Y-%m-%d').strftime('%A, %d %B %Y')
+        except ValueError:
+            return jsonify({'success': False, 'message': 'Please choose a valid date.'}), 400
 
-📋 *Patient Details:*
-👤 *Name:* {name}
-📧 *Email:* {email}
-📞 *Phone:* {phone}
+        first_name = form['name'].split()[0]
+        # The confirmation the receptionist sends with one tap. The date and time are the patient's own choice,
+        # written into the link, so the receptionist accepts them as they are.
+        confirmation = (
+            f"Hello {first_name}, your appointment at Dental Syndicate is confirmed.\n\n"
+            f"Date: {pretty_date}\n"
+            f"Time: {form['time']}\n"
+            f"Service: {form['service']}\n\n"
+            f"Address: {CLINIC_ADDRESS}\n"
+            f"If you need to change it, please reply to this message."
+        )
+        accept_link = f"https://wa.me/{patient_number}?text={quote(confirmation)}"
 
-📅 *Appointment Details:*
-📅 *Date:* {date}
-🕐 *Time:* {time}
-🦷 *Service:* {service}
+        reception_message = (
+            f"*New appointment request*\n\n"
+            f"Name: {form['name']}\n"
+            f"Phone: {form['phone']}\n"
+            f"Email: {form['email']}\n"
+            f"Service: {form['service']}\n"
+            f"Date: {pretty_date}\n"
+            f"Time: {form['time']}\n"
+            f"Message: {form['message'] or 'None'}\n\n"
+            f"*To accept*, tap this link and press Send. It opens a chat with the patient with the confirmation written:\n"
+            f"{accept_link}"
+        )
 
-💬 *Additional Information:*
-{message if message else 'None provided'}
+        if not send_whatsapp_to_reception(reception_message):
+            return jsonify({'success': False, 'message': 'We could not send your request automatically.'}), 502
 
-📍 *Clinic Address:*
-131-BWD, Fourth Floor، Commercial Broadway, DHA Phase 8, Lahore, 54000
+        return jsonify({'success': True, 'message': 'Appointment request received. We will confirm on WhatsApp.'})
 
----
-*Please confirm availability*"""
-                
-                # Send WhatsApp message to doctor (pywhatkit needs a desktop browser, so import it only here)
-                import pywhatkit as kit
-                kit.sendwhatmsg_instantly(doctor_phone, whatsapp_message, 15, True, 2)
-                print("WhatsApp notification sent successfully to doctor!")
-                
-            except Exception as e:
-                print(f"Error sending WhatsApp to doctor: {str(e)}")
-        
-        # WhatsApp automation drives a desktop browser, so it only works when run on a computer
-        if os.environ.get('ENABLE_DESKTOP_WHATSAPP') == '1':
-            threading.Thread(target=send_whatsapp, daemon=True).start()
-        
-        if not send_sms():
-            return jsonify({
-                'success': False,
-                'message': 'We could not send your request. Please call or message us on WhatsApp.'
-            })
-        
-        return jsonify({
-            'success': True, 
-            'message': 'Appointment request received. We will contact you to confirm.'
-        })
-        
     except Exception as e:
         print(f"Error processing appointment: {str(e)}")
-        return jsonify({'success': False, 'message': 'An error occurred. Please try again.'})
+        return jsonify({'success': False, 'message': 'An error occurred. Please try again.'}), 500
 
 @app.route('/api/calendly-webhook', methods=['POST'])
 def calendly_webhook():

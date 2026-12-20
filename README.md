@@ -27,6 +27,8 @@ The chat widget calls `api/chat.ts`, a Vercel function that needs an Anthropic A
 
 The booking form and `/admin/appointments` need it. Requests are proxied to port 8000 during development.
 
+A booking is sent to the reception WhatsApp through [CallMeBot](https://www.callmebot.com), set by `CALLMEBOT_API_KEY` and `RECEPTION_WHATSAPP`. The message has an accept link that opens a chat with the patient with the confirmation written, using the date and time the patient chose. If the message can't be sent, the form asks the patient to send their details on WhatsApp themselves.
+
 ```bash
 cd backend
 python3 -m venv .venv
@@ -36,7 +38,6 @@ cp .env.example .env
 python app.py
 ```
 
-If the backend can't be reached or the SMS isn't accepted, the form keeps the patient's details and offers to send them on WhatsApp.
 
 ## Deploy
 
@@ -46,6 +47,6 @@ If the backend can't be reached or the SMS isn't accepted, the form keeps the pa
 - `chat` serves `/api/chat`
 - `backend` is Flask. Only `POST /api/appointment` is public
 
-Every other `/api` path returns 404 in production, including the admin routes, because they have no login. Add `ANTHROPIC_API_KEY` and `TEXTBELT_API_KEY` in the Vercel project settings. Run everything locally with `vercel dev --local`.
+Every other `/api` path returns 404 in production, including the admin routes, because they have no login. Add `ANTHROPIC_API_KEY`, `CALLMEBOT_API_KEY` and `RECEPTION_WHATSAPP` in the Vercel project settings. Run everything locally with `vercel dev --local`.
 
 If the site moves to a custom domain, update `SITE_URL` in `src/data/site.ts`, and the URLs in `index.html` and `public/robots.txt`.
