@@ -116,6 +116,25 @@
 .pulse-ring {
   animation: pulse-ring 2.4s ease-out infinite;
 }
+@keyframes tooth-scan {
+  from {
+    transform: translateY(22px);
+  }
+  to {
+    transform: translateY(224px);
+  }
+}
+.tooth-scan {
+  animation: tooth-scan 3.2s ease-in-out infinite alternate;
+}
+@keyframes float-y {
+  to {
+    transform: translateY(-7px);
+  }
+}
+.float-y {
+  animation: float-y 3.4s ease-in-out infinite alternate;
+}
 
 .no-scrollbar {
   scrollbar-width: none;

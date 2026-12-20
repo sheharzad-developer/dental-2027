@@ -19,7 +19,8 @@ import {
   type Doctor,
 } from '../data/site'
 import BookingForm from './BookingForm'
-import { Button, Container, Counter, Eyebrow, Img, ParallaxImg, Reveal, Stars, type ImageName } from './ui'
+import { ServiceArt, type ArtName } from './ServiceArt'
+import { Button, Container, Counter, Eyebrow, Img, Reveal, Stars, type ImageName } from './ui'
 
 export function Hero() {
   const lines = [
@@ -97,16 +98,11 @@ export function Services() {
         <div className="mt-16 space-y-20 lg:mt-24 lg:space-y-32">
           {services.map((service, i) => {
             const flipped = i % 2 === 1
+            const frame = `rounded-5xl ${i % 3 === 0 ? 'aspect-[5/4]' : 'aspect-[4/5] max-lg:aspect-[5/4] lg:max-w-[85%]'} ${flipped ? 'lg:ml-auto' : ''}`
             return (
               <article id={service.id} key={service.id} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
                 <Reveal className={`lg:col-span-6 ${flipped ? 'lg:order-2 lg:col-start-7' : ''}`}>
-                  <ParallaxImg
-                    name={service.image as ImageName}
-                    alt={service.imageAlt}
-                    sizes="(min-width: 1024px) 48vw, 100vw"
-                    wrapperClassName={`rounded-5xl ${i % 3 === 0 ? 'aspect-[5/4]' : 'aspect-[4/5] max-lg:aspect-[5/4] lg:max-w-[85%]'} ${flipped ? 'lg:ml-auto' : ''}`}
-                    amount={24}
-                  />
+                  <ServiceArt name={service.art as ArtName} label={service.imageAlt} className={frame} />
                 </Reveal>
                 <Reveal delay={0.08} className={`lg:col-span-5 ${flipped ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-8'}`}>
                   <span className="accent text-5xl text-teal">0{i + 1}</span>
