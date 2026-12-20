@@ -154,7 +154,7 @@ function Footer() {
           <div>
             <Logo light />
             <p className="mt-5 max-w-xs leading-relaxed text-ivory/70">
-              Specialist dental care at {clinic.name}, Broadway Commercial, DHA Phase 8, Lahore.
+              Specialist dental care at Broadway Commercial, DHA Phase 8, Lahore.
             </p>
             <ul className="mt-6 flex gap-5">
               {clinic.socials.map((s) => (

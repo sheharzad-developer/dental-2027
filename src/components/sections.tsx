@@ -130,60 +130,91 @@ export function Services() {
   )
 }
 
+const yearsOf = (experience: string) => Number(experience.match(/\d+/)?.[0] ?? 0)
+
 export function DoctorCard({ doctor, sizes, headingLevel = 3 }: { doctor: Doctor; sizes: string; headingLevel?: 2 | 3 }) {
   const Heading = `h${headingLevel}` as const
   return (
-    <Link to={`/doctors/${doctor.slug}`} className="group block">
-      <div className="aspect-[4/5] overflow-hidden rounded-4xl bg-mist">
+    <Link
+      to={`/doctors/${doctor.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-4xl bg-ivory ring-1 ring-line transition duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(11_31_58/0.35)]"
+    >
+      <div className="relative aspect-[4/5] overflow-hidden bg-mist">
         <Img
           name={doctor.image as ImageName}
           alt={`Portrait of ${doctor.name}`}
           sizes={sizes}
           className="object-top transition-transform duration-1000 ease-out-expo group-hover:scale-[1.04]"
         />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/50 to-transparent" />
+        <p className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium text-navy backdrop-blur-md">{doctor.role}</p>
       </div>
-      <div className="mt-5 flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-teal">{doctor.role}</p>
-          <Heading className="mt-2 text-[clamp(1.5rem,2.3vw,2.1rem)] !leading-[1.08]">{doctor.name}</Heading>
-          <p className="mt-3 text-sm leading-relaxed text-ink">{doctor.credentials.join(' · ')}</p>
-          <p className="mt-1 text-sm text-ink">{doctor.experience}</p>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <Heading className="text-[clamp(1.4rem,1.9vw,1.75rem)] !leading-[1.1]">{doctor.name}</Heading>
+        <ul className="mt-4 mb-6 flex flex-wrap gap-1.5" aria-label="Qualifications">
+          {doctor.credentials.map((c) => (
+            <li key={c} className="rounded-full border border-line px-2.5 py-1 text-xs text-ink">{c}</li>
+          ))}
+        </ul>
+        <div className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-5">
+          <span className="flex items-center gap-2 text-sm text-ink">
+            <BadgeCheck aria-hidden="true" size={17} className="text-teal" />
+            {yearsOf(doctor.experience)}+ years experience
+          </span>
+          <span className="flex items-center gap-1.5 text-sm font-medium text-blue">
+            View profile
+            <ArrowUpRight aria-hidden="true" size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
         </div>
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-navy/20 transition-colors duration-300 group-hover:bg-navy group-hover:text-ivory">
-          <ArrowUpRight aria-hidden="true" size={18} />
-          <span className="sr-only">View profile</span>
-        </span>
       </div>
     </Link>
   )
 }
 
 export function Team() {
-  const [lead, ...others] = doctors
+  const combinedYears = doctors.reduce((sum, d) => sum + yearsOf(d.experience), 0)
+  const facts = [
+    { value: `${combinedYears}+`, label: 'Years of combined clinical experience' },
+    { value: 'UK · USA', label: 'International qualifications and fellowships' },
+    { value: 'PHC', label: 'Registered with the Punjab Healthcare Commission' },
+  ]
   return (
     <section id="team" className="rounded-t-5xl bg-white py-20 lg:py-32">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-5">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <Reveal><Eyebrow>Meet Our Expert Team</Eyebrow></Reveal>
             <Reveal delay={0.05}><h2 className="headline mt-5">Exceptional <span className="accent">dental care.</span></h2></Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-ink">
-                Experience world-class dental treatment with our highly qualified and dedicated professionals.
-              </p>
-              <Button to="/doctors" variant="outline" className="mt-8">Meet all doctors</Button>
-            </Reveal>
-            <Reveal delay={0.1} className="mt-14 lg:mt-24">
-              <DoctorCard doctor={others[0]} sizes="(min-width: 1024px) 34vw, 100vw" />
-            </Reveal>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Reveal><DoctorCard doctor={lead} sizes="(min-width: 1024px) 46vw, 100vw" /></Reveal>
-            <Reveal delay={0.1} className="mt-14 lg:ml-[20%] lg:mt-20">
-              <DoctorCard doctor={others[1]} sizes="(min-width: 1024px) 36vw, 100vw" />
-            </Reveal>
-          </div>
+          <Reveal delay={0.1} className="self-end lg:col-span-4 lg:col-start-9">
+            <p className="text-lg leading-relaxed text-ink">
+              Experience world-class dental treatment with our highly qualified and dedicated professionals.
+            </p>
+            <Button to="/doctors" variant="outline" className="mt-6">Meet all doctors</Button>
+          </Reveal>
         </div>
+
+        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {doctors.map((doctor, i) => (
+            <li
+              key={doctor.slug}
+              className={i === doctors.length - 1 && doctors.length % 2 === 1 ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)] lg:col-span-1 lg:mx-0 lg:w-auto' : ''}
+            >
+              <Reveal delay={i * 0.08} className="h-full"><DoctorCard doctor={doctor} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw" /></Reveal>
+            </li>
+          ))}
+        </ul>
+
+        <Reveal className="mt-6">
+          <dl className="grid gap-px overflow-hidden rounded-4xl bg-ivory/10 text-ivory sm:grid-cols-3">
+            {facts.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse bg-navy px-7 py-7 sm:py-8">
+                <dt className="mt-2 text-sm leading-relaxed text-ivory/70">{f.label}</dt>
+                <dd className="text-3xl font-medium tracking-tight">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </Container>
     </section>
   )

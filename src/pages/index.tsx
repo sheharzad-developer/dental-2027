@@ -116,13 +116,13 @@ export function Doctors() {
         title={<>Exceptional dental <span className="accent text-blue">professionals.</span></>}
         intro="Meet the experienced doctors who will take care of your oral health with precision and compassion."
       />
-      <Container className="grid gap-14 pb-20 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 lg:pb-32">
+      <Container className="grid gap-6 pb-20 md:grid-cols-2 lg:grid-cols-3 lg:pb-32">
         {doctors.map((doctor, i) => (
           <Reveal
             key={doctor.slug}
             delay={i * 0.08}
             // On tablets (2 columns), center an odd last card instead of leaving a gap beside it
-            className={i === doctors.length - 1 && doctors.length % 2 === 1 ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-1.75rem)] lg:col-span-1 lg:mx-0 lg:w-auto' : ''}
+            className={i === doctors.length - 1 && doctors.length % 2 === 1 ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)] lg:col-span-1 lg:mx-0 lg:w-auto' : ''}
           >
             <DoctorCard doctor={doctor} headingLevel={2} sizes="(min-width: 1024px) 32vw, (min-width: 768px) 50vw, 100vw" />
           </Reveal>
@@ -200,7 +200,7 @@ export function DoctorProfile() {
       <section className="bg-white py-20">
         <Container>
           <h2 className="text-4xl">Also on the team</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2 lg:max-w-4xl">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:max-w-4xl">
             {others.map((d) => <DoctorCard key={d.slug} doctor={d} sizes="(min-width: 768px) 40vw, 100vw" />)}
           </div>
         </Container>
