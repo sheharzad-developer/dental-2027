@@ -10,7 +10,7 @@
 <p><strong>The website for a specialist dental clinic in DHA Phase 8, Lahore.</strong><br />
 Prerendered for speed, built to be accessible, with a Claude-powered assistant that answers patients in English, Urdu or Roman Urdu.</p>
 
-<p><a href="https://dental-syndicate.vercel.app"><strong>Visit the live site →</strong></a></p>
+<p><a href="https://www.dentalsyndicate.com.pk"><strong>Visit the live site →</strong></a></p>
 
 ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
 ![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
