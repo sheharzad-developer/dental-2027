@@ -1,6 +1,6 @@
 // All clinic content lives here. Everything is taken from the existing website.
 
-export const SITE_URL = 'https://dental-syndicate.vercel.app'
+export const SITE_URL = 'https://www.dentalsyndicate.com.pk'
 
 export const clinic = {
   brand: 'Dental Syndicate',
