@@ -5,6 +5,8 @@ import requests
 import os
 import json
 import re
+import hmac
+from functools import wraps
 from urllib.parse import quote
 from datetime import datetime as dt
 
@@ -23,6 +25,20 @@ app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_DEFAULT_SENDER', 'Denta
 
 # Initialize Flask-Mail
 mail = Mail(app)
+
+# The admin endpoints expose patient details, so they only answer when ADMIN_TOKEN is set
+# and the request sends the same value in an X-Admin-Token header. Without it they return 404.
+ADMIN_TOKEN = os.environ.get('ADMIN_TOKEN', '')
+
+
+def admin_only(view):
+    @wraps(view)
+    def wrapper(*args, **kwargs):
+        sent = request.headers.get('X-Admin-Token', '')
+        if not ADMIN_TOKEN or not hmac.compare_digest(sent, ADMIN_TOKEN):
+            return jsonify({'error': 'Not found'}), 404
+        return view(*args, **kwargs)
+    return wrapper
 
 
 # Appointment storage file
@@ -214,6 +230,7 @@ def calendly_webhook():
         return jsonify({'status': 'error', 'message': str(e)}), 400
 
 @app.route('/api/admin/send-appointment-list', methods=['POST'])
+@admin_only
 def send_appointment_list():
     """Send appointment list via email"""
     try:
@@ -237,6 +254,7 @@ def send_appointment_list():
         return jsonify({'success': False, 'message': f'Error: {str(e)}'})
 
 @app.route('/api/appointments')
+@admin_only
 def api_appointments():
     """API endpoint to get appointments as JSON"""
     appointments = load_appointments()

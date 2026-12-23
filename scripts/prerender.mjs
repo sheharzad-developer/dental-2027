@@ -14,8 +14,6 @@ for (const url of routes) {
   fs.writeFileSync(file, page(url))
 }
 fs.writeFileSync('dist/404.html', page('/404'))
-// Client-only shell for the admin page
-fs.writeFileSync('dist/shell.html', template.replace('<!--app-head-->', headFor('/admin/appointments')).replace('<!--app-html-->', ''))
 
 const urls = routes.map((u) => `  <url><loc>${SITE_URL}${u === '/' ? '/' : u}</loc></url>`).join('\n')
 fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)

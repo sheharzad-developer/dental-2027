@@ -1,3 +1,5 @@
+import { schedule } from '../data/site'
+
 export type BookingFields = {
   name: string
   phone: string
@@ -24,15 +26,15 @@ export function formatLongDate(value: string): string {
   return value ? parseLocalDate(value).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : ''
 }
 
-// Monday to Saturday, 5 PM – 9 PM (keep in step with clinic.hours in src/data/site.ts).
+// Opening hours come from schedule in src/data/site.ts.
 // Last bookable half-hour starts 30 minutes before closing. Sunday is closed.
-const OPENING_HOUR = 17
-const CLOSING_HOUR = 21
+const OPENING_HOUR = schedule.openHour
+const CLOSING_HOUR = schedule.closeHour
 
 export function slotsForDate(value: string): string[] {
   if (!value) return []
   const day = parseLocalDate(value).getDay()
-  if (day === 0) return []
+  if (!schedule.openDays.includes(day)) return []
   const slots: string[] = []
   for (let hour = OPENING_HOUR; hour < CLOSING_HOUR; hour++) {
     const h12 = hour > 12 ? hour - 12 : hour

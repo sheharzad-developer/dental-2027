@@ -28,11 +28,27 @@ const chatApi = () => ({
 })
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), 'ANTHROPIC'))
   return {
     plugins: [react(), tailwindcss(), chatApi()],
     server: { proxy },
     preview: { proxy },
+    // Libraries go in their own files, which rarely change, so browsers keep them cached
+    // across content updates. Only for the browser build, not the prerender one.
+    build: isSsrBuild
+      ? {}
+      : {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                groups: [
+                  { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|cookie|set-cookie-parser)[\\/]/ },
+                  { name: 'motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
+                ],
+              },
+            },
+          },
+        },
   }
 })

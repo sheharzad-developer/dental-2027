@@ -16,9 +16,10 @@ import {
   visitNotes,
   WHATSAPP_BOOKING,
   WHATSAPP_EMERGENCY,
+  whatsappUrl,
   type Doctor,
 } from '../data/site'
-import BookingForm from './BookingForm'
+import { OpenStatus } from './OpenStatus'
 import { ServiceArt, type ArtName } from './ServiceArt'
 import { Button, Container, Counter, Eyebrow, Img, Reveal, Stars, type ImageName } from './ui'
 
@@ -48,6 +49,8 @@ export function Hero() {
               <Button to="/appointment" variant="blue">Book Appointment</Button>
               <Button to="/#services" variant="outline">Explore Services</Button>
             </div>
+            {/* Space is reserved so the page doesn't move when the status appears */}
+            <div className="mt-6 h-8"><OpenStatus /></div>
           </div>
         </div>
 
@@ -123,13 +126,15 @@ export function Services() {
                       <li key={t} className="flex items-center justify-between border-b border-line py-3">{t}</li>
                     ))}
                   </ul>
-                  <Link
-                    to={`/appointment?service=${encodeURIComponent(service.name)}`}
+                  <a
+                    href={whatsappUrl(`Hello! I would like to book an appointment for ${service.name.toLowerCase()} at Dental Syndicate. Please let me know your available slots.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group mt-6 inline-flex items-center gap-2 font-medium text-blue"
                   >
-                    Book {service.name.toLowerCase()}
+                    Book {service.name.toLowerCase()} on WhatsApp
                     <ArrowRight aria-hidden="true" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  </a>
                 </Reveal>
               </article>
             )
@@ -436,25 +441,70 @@ export function Testimonials() {
   )
 }
 
+// Online booking form is switched off for now; patients book on WhatsApp or by phone.
+// To bring it back, render <BookingForm /> (src/components/BookingForm.tsx) in the right column again.
 export function BookingSection() {
+  const options = [
+    {
+      href: WHATSAPP_BOOKING,
+      external: true,
+      icon: MessageCircle,
+      title: 'Book on WhatsApp',
+      detail: 'Message us your preferred day and time. Our reception will reply to confirm.',
+      action: 'Open WhatsApp',
+    },
+    {
+      href: clinic.phoneHref,
+      external: false,
+      icon: Phone,
+      title: 'Call the clinic',
+      detail: clinic.phone,
+      action: 'Call now',
+    },
+  ]
   return (
     <section id="book" className="scroll-mt-4 px-2 pb-2 sm:px-3 sm:pb-3">
       <div className="rounded-5xl bg-navy py-16 text-ivory lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
-            <Eyebrow light>Appointment Booking</Eyebrow>
+            <Eyebrow light>Book an Appointment</Eyebrow>
             <h2 className="headline mt-5">Begin with a <span className="accent text-teal-light">conversation.</span></h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ivory/75">
-              Tell us what you need and when suits you. Our team will contact you to confirm your appointment.
+              Send us a message on WhatsApp or give us a call. Our team will find a time that suits you and confirm your appointment.
             </p>
-            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <Button href={WHATSAPP_BOOKING} variant="light" icon={<MessageCircle aria-hidden="true" size={18} />}>Book on WhatsApp</Button>
-              <Button href={clinic.phoneHref} variant="outline-light" icon={<Phone aria-hidden="true" size={18} />}>{clinic.phone}</Button>
-            </div>
+            <div className="mt-10 h-8"><OpenStatus light /></div>
+            <dl className="mt-5 max-w-md border-t border-ivory/15">
+              {clinic.hours.map((h) => (
+                <div key={h.days} className="flex justify-between gap-4 border-b border-ivory/15 py-4">
+                  <dt className="text-ivory/75">{h.days}</dt>
+                  <dd className="text-right">{h.time}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <BookingForm />
-          </div>
+          <ul className="grid gap-4 self-center lg:col-span-6 lg:col-start-7">
+            {options.map(({ href, external, icon: Icon, title, detail, action }) => (
+              <li key={title}>
+                <a
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="group flex items-center gap-5 rounded-4xl bg-ivory/[0.06] p-6 ring-1 ring-ivory/15 transition-colors duration-300 hover:bg-ivory/[0.1] sm:p-8"
+                >
+                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-teal-light text-navy">
+                    <Icon aria-hidden="true" size={24} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-2xl">{title}</span>
+                    <span className="mt-1 block leading-relaxed text-ivory/75">{detail}</span>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-teal-light">
+                      {action}
+                      <ArrowUpRight aria-hidden="true" size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Container>
       </div>
     </section>
@@ -481,7 +531,7 @@ export function ContactSection() {
                 <dd className="mt-2 text-lg"><a href={clinic.phoneHref} className="underline-offset-4 hover:underline">{clinic.phone}</a></dd>
               </div>
               <div className="border-b border-line py-5">
-                <dt className="text-sm text-teal">Opening hours</dt>
+                <dt className="flex flex-wrap items-center justify-between gap-3 text-sm text-teal">Opening hours <span className="h-8"><OpenStatus /></span></dt>
                 <dd className="mt-2 space-y-1">
                   {clinic.hours.map((h) => (
                     <span key={h.days} className="flex justify-between gap-4"><span>{h.days}</span><span className="text-right text-ink">{h.time}</span></span>

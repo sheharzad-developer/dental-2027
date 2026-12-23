@@ -20,6 +20,12 @@ export const clinic = {
   ],
 }
 
+// Opening schedule in Lahore time, used for the live "Open now" status and the booking slots.
+// Keep it in step with clinic.hours above. Days: 0 = Sunday … 6 = Saturday.
+export const schedule = { timeZone: 'Asia/Karachi', openHour: 17, closeHour: 21, openDays: [1, 2, 3, 4, 5, 6] }
+
+export const FOUNDED_YEAR = 2014
+
 export const whatsappUrl = (text: string) => `https://wa.me/923314864899?text=${encodeURIComponent(text)}`
 export const WHATSAPP_BOOKING = whatsappUrl(
   'Hello! I would like to book an appointment at Dental Syndicate. Please let me know your available slots.',
@@ -148,7 +154,7 @@ export const values = [
 ]
 
 export const stats = [
-  { value: 11, suffix: '+', label: 'Years of Excellence', note: 'Serving the Lahore community with dedicated dental care since 2014' },
+  { value: new Date().getFullYear() - FOUNDED_YEAR, suffix: '+', label: 'Years of Excellence', note: `Serving the Lahore community with dedicated dental care since ${FOUNDED_YEAR}` },
   { value: 5000, suffix: '+', label: 'Happy Patients', note: 'Transformed smiles and improved oral health across Pakistan' },
   { value: 99, suffix: '%', label: 'Treatment Success', note: 'Exceptional treatment outcomes with the latest dental technology' },
   { value: 20000, suffix: '+', label: 'Procedures Completed', note: 'From routine care to complex dental implants and reconstructions' },
@@ -220,7 +226,7 @@ export const seo: Record<string, { title: string; description: string; noindex?:
   '/doctors': { title: 'Our Doctors | Dental Syndicate, Lahore', description: 'Meet the consultant dental surgeon, oral surgeon and specialist orthodontist at Dental Syndicate, DHA Phase 8, Lahore.' },
   '/gallery': { title: 'Gallery | Dental Syndicate, Lahore', description: 'See patient care and the modern treatment rooms, reception and lounge at Dental Syndicate in DHA Phase 8, Lahore.' },
   '/contact': { title: 'Contact | Dental Syndicate, Lahore', description: 'Visit Dental Syndicate at 131-BWD, Commercial Broadway, DHA Phase 8, Lahore. Call or WhatsApp +92 331 4864899.' },
-  '/appointment': { title: 'Book an Appointment | Dental Syndicate, Lahore', description: 'Request a dental appointment at Dental Syndicate, DHA Phase 8, Lahore, online, by phone or on WhatsApp.' },
+  '/appointment': { title: 'Book an Appointment | Dental Syndicate, Lahore', description: 'Book a dental appointment at Dental Syndicate, DHA Phase 8, Lahore, on WhatsApp or by phone.' },
   '/privacy': { title: 'Privacy Policy | Dental Syndicate', description: 'How Dental Syndicate handles the information you share through this website.' },
   '/terms': { title: 'Terms of Service | Dental Syndicate', description: 'The terms for using the Dental Syndicate website.' },
   ...Object.fromEntries(
@@ -232,10 +238,8 @@ export const seo: Record<string, { title: string; description: string; noindex?:
 }
 
 export const notFoundSeo = { title: 'Page Not Found | Dental Syndicate', description: DEFAULT_DESCRIPTION, noindex: true }
-export const adminSeo = { title: 'Appointments Admin | Dental Syndicate', description: DEFAULT_DESCRIPTION, noindex: true }
 
 export function seoFor(pathname: string) {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
-  if (path.startsWith('/admin')) return adminSeo
   return seo[path] ?? notFoundSeo
 }

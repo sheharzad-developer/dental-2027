@@ -1,6 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
-import AdminAppointments from './pages/AdminAppointments'
 import { About, Appointment, Contact, DoctorProfile, Doctors, Gallery, Home, NotFound, Privacy, Terms } from './pages'
 
 export default function App() {
@@ -16,7 +15,6 @@ export default function App() {
         <Route path="/appointment" element={<Appointment />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
-        <Route path="/admin/appointments" element={<AdminAppointments />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

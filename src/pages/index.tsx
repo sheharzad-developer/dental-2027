@@ -17,7 +17,7 @@ import {
   VisitNotes,
 } from '../components/sections'
 import { Button, Container, Eyebrow, Img, JsonLd, PageHero, ParallaxImg, Reveal, type ImageName } from '../components/ui'
-import { clinic, doctors, faqs, gallery, galleryCategories, mission, teamReasons, values, vision } from '../data/site'
+import { clinic, doctors, faqs, gallery, galleryCategories, mission, SITE_URL, teamReasons, values, vision } from '../data/site'
 
 export function Home() {
   return (
@@ -157,11 +157,27 @@ export function DoctorProfile() {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Dentist',
-          name: doctor.name,
-          description: doctor.role,
-          telephone: clinic.phone,
-          worksFor: { '@type': 'Dentist', name: clinic.brand },
+          '@graph': [
+            {
+              '@type': 'Person',
+              name: doctor.name,
+              jobTitle: doctor.role,
+              description: doctor.bio,
+              url: `${SITE_URL}/doctors/${doctor.slug}`,
+              image: `${SITE_URL}/images/${doctor.image}-480.webp`,
+              honorificSuffix: doctor.credentials.join(', '),
+              knowsAbout: doctor.specialties,
+              worksFor: { '@id': `${SITE_URL}/#clinic`, '@type': 'Dentist', name: clinic.brand, telephone: clinic.phone },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Doctors', item: `${SITE_URL}/doctors` },
+                { '@type': 'ListItem', position: 3, name: doctor.shortName, item: `${SITE_URL}/doctors/${doctor.slug}` },
+              ],
+            },
+          ],
         }}
       />
       <Container className="pt-32 pb-20 sm:pt-40 lg:pb-32">
@@ -365,7 +381,7 @@ export function Appointment() {
       <PageHero
         eyebrow="Book Your Appointment"
         title={<>Schedule your <span className="accent text-blue">visit.</span></>}
-        intro="We're here to help you achieve your best smile. Book an appointment with our experienced dental team."
+        intro="We're here to help you achieve your best smile. Message us on WhatsApp or call, and our team will arrange a time with you."
       />
       <BookingSection />
       <div className="pt-20 lg:pt-32"><EmergencyBanner /></div>
@@ -388,9 +404,9 @@ export function Privacy() {
   return (
     <LegalPage title="Privacy Policy">
       <h2>What we collect</h2>
-      <p>When you request an appointment, we receive the details you enter: your name, phone number, email, chosen service, preferred date and time, and any message you add.</p>
+      <p>This website doesn't collect personal details through forms. When you contact us on WhatsApp or by phone to book an appointment, we receive the details you choose to share, such as your name, phone number and preferred time.</p>
       <h2>How we use it</h2>
-      <p>We use these details only to respond to your request and arrange your care. When you submit the appointment form, your details are sent to our reception's WhatsApp through CallMeBot, a messaging service. We don't store them on our website. If that service is unavailable, the form asks you to send the details to us on WhatsApp yourself.</p>
+      <p>We use these details only to respond to you and arrange your care.</p>
       <h2>AI assistant</h2>
       <p>The website assistant is powered by Anthropic's Claude. What you type is sent to Anthropic to generate a reply, and the clinic doesn't save your chat. Please don't enter personal or medical details.</p>
       <h2>Third-party services</h2>
@@ -407,11 +423,11 @@ export function Terms() {
       <h2>General information</h2>
       <p>This website provides general information about {clinic.brand} and is not a substitute for a professional dental examination or advice.</p>
       <h2>Appointments</h2>
-      <p>Submitting the form is a request, not a confirmed booking. An appointment is confirmed only when our team contacts you.</p>
+      <p>Appointments are booked on WhatsApp or by phone. An appointment is confirmed only when our team confirms it with you.</p>
       <h2>AI assistant</h2>
       <p>The website assistant is an AI that gives general information. It can make mistakes and isn't dental advice, so please confirm important details with the clinic.</p>
       <h2>Emergencies</h2>
-      <p>Don't rely on the website form for urgent care. Call {clinic.phone} directly.</p>
+      <p>For urgent care, call {clinic.phone} directly rather than sending a message.</p>
       <h2>Website content</h2>
       <p>The text and images on this website belong to {clinic.brand} and may not be reused without permission.</p>
     </LegalPage>
